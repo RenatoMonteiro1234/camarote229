@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camarote 229 · Arena BRB Mané Garrincha</title>
+<meta name="description" content="Camarote 229 na Arena BRB Mané Garrincha, Brasília: o caminho do convidado, o camarote e o convite.">
+<meta name="theme-color" content="#12100d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="g/p.webp">
+<style>
+/* VOICE: discreto, editorial, de quem recebe bem.
+   IDEA: o caminho do convidado, do Eixo Monumental até a porta 229, num filme que anda com a rolagem.
+   PICTURE: filme real em 2K, quadro a quadro, em tela cheia.
+   COLOUR and TYPE: papel #f1efe9, tinta #141412, noite #12100d; Jost fina em caixa alta.
+   LAYOUT: filme fixo com uma legenda por vez; depois papel claro: o camarote, o caminho, o convite, o contato. */
+:root{--papel:#f1efe9;--papel-2:#e7e4dc;--fio:#d4d0c6;--tinta:#141412;--tinta-2:#6d6a63;--noite:#12100d;--sobre:#f8f4ec;
+--sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+--f-hero:clamp(44px,4.6vw + 6px,92px);--f-voo:clamp(30px,2.6vw + 8px,60px);--f-h2:clamp(34px,2.6vw + 14px,64px);--f-h3:clamp(20px,.5vw + 16px,26px);--f-linha:clamp(15px,.35vw + 12px,19px);
+--m:clamp(18px,4vw,70px);--larga:1280px;--entra:cubic-bezier(.23,1,.32,1)}
+*,*:before,*:after{box-sizing:border-box;min-width:0}
+html{background:var(--noite);-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+html.carregando{overflow:hidden}
+body{margin:0;font:400 16px/1.55 var(--sans);color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}ul{padding:0;list-style:none}
+img,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--tinta);color:var(--sobre)}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.rotulo{display:block;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;font-weight:450;line-height:1.4}
+.titulo{text-transform:uppercase;letter-spacing:-.01em;font-weight:300;line-height:.99;text-wrap:balance}
+.botao{display:inline-flex;align-items:center;gap:14px;height:46px;padding:0 22px;border:1px solid transparent;background:none;cursor:pointer;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;font-weight:450;white-space:nowrap;transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .16s var(--entra)}
+.botao .seta{display:inline-block;transition:transform .45s var(--entra)}
+.botao:active{transform:scale(.97)}
+.botao--claro{background:var(--sobre);color:var(--tinta)}
+.botao--escuro{background:var(--tinta);color:var(--sobre)}
+.botao--fio{border-color:currentColor}
+@media (hover:hover) and (pointer:fine){.botao:hover .seta{transform:translateX(4px)}.botao--claro:hover{background:#fff}.botao--escuro:hover{background:#2b2a26}.botao--fio:hover{background:var(--sobre);color:var(--tinta);border-color:var(--sobre)}.nav.clara .botao--fio:hover{background:var(--tinta);color:var(--sobre);border-color:var(--tinta)}}
+
+/* carregamento */
+.carga{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:24px;background:var(--noite);color:var(--sobre);transition:opacity .8s ease,visibility 0s .8s}
+.carga span{letter-spacing:.28em;padding-left:.28em;text-transform:uppercase;font-weight:300;font-size:clamp(20px,1.4vw + 12px,28px)}
+.carga i{display:block;width:120px;height:1px;background:rgba(248,244,236,.22);overflow:hidden}
+.carga b{display:block;height:100%;background:var(--sobre);transform:scaleX(0);transform-origin:0;transition:transform .3s ease-out}
+html.pronta .carga{opacity:0;visibility:hidden;pointer-events:none}
+
+/* navegação */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:76px;padding:0 var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;color:var(--sobre);border-bottom:1px solid transparent;transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+.nav__marca{justify-self:start;letter-spacing:.26em;text-transform:uppercase;font-size:20px;font-weight:300;white-space:nowrap}
+.nav__links{display:flex;gap:clamp(22px,3vw,44px)}
+.nav__links a{letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;font-weight:450}
+.nav__cta{justify-self:end;height:38px;padding:0 16px}
+.nav.clara{background:var(--papel);color:var(--tinta);border-bottom-color:var(--fio)}
+@media (max-width:900px){.nav{grid-template-columns:1fr auto;height:64px}.nav__links{display:none}.nav__marca{font-size:16px;letter-spacing:.22em}}
+
+/* filme */
+.voo{position:relative;height:calc(var(--telas,9) * 100svh);background:var(--noite)}
+.voo__palco{position:sticky;top:0;height:100svh;overflow:hidden}
+.voo__palco>img,.voo__palco>canvas{position:absolute;inset:0;width:100%;height:100%}
+.voo__palco>img{object-fit:cover}
+.voo canvas{opacity:0;transition:opacity .5s ease}
+.voo.vivo canvas{opacity:1}
+.voo.vivo .voo__poster{visibility:hidden}
+.voo__veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(18,14,10,.34),rgba(18,14,10,0) 22%),linear-gradient(rgba(18,14,10,0) 78%,rgba(18,14,10,.22))}
+.marco{position:absolute;inset:0;display:grid;padding:clamp(108px,16svh,160px) var(--m) clamp(40px,8svh,80px);color:var(--sobre);pointer-events:none;visibility:hidden;transition:visibility 0s .9s}
+.marco.on{visibility:visible;transition-delay:0s}
+.marco:before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 55% 52% at var(--vx,0%) var(--vy,100%),rgba(18,14,10,.5),rgba(18,14,10,0));transition:opacity .9s ease}
+.marco.on:before{opacity:1}
+.marco__bloco{position:relative;max-width:min(92vw,640px)}
+.marco__bloco>*{opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .3s ease}
+.marco.antes .marco__bloco>*{transform:translateY(16px)}
+.marco.on .marco__bloco>*{opacity:1;transform:none;transition:opacity 1s var(--entra),transform 1s var(--entra);transition-delay:calc(.22s + var(--n,0) * .1s)}
+.marco__bloco>:nth-child(2){--n:1}.marco__bloco>:nth-child(3){--n:2}.marco__bloco>:nth-child(4){--n:3}
+.marco h1,.marco h2{margin-top:14px;font-size:var(--f-voo);font-weight:300;line-height:.99;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.marco h1{font-size:var(--f-hero)}
+.marco p.linha{margin-top:16px;max-width:34ch;font-size:var(--f-linha);line-height:1.45;text-wrap:balance}
+.marco .botao{margin-top:28px}
+.marco.on .botao{pointer-events:auto}
+.marco--hero{--vx:0%;--vy:0%;align-content:start}
+.marco--hero:before{background:linear-gradient(90deg,rgba(18,14,10,.58),rgba(18,14,10,.32) 28%,rgba(18,14,10,0) 55%)}
+.marco--pe-esq{--vx:0%;--vy:100%;align-content:end;justify-items:start}
+.marco--pe-dir{--vx:100%;--vy:100%;align-content:end;justify-items:end;text-align:right}
+.marco--a-dir{--vx:100%;--vy:0%;align-content:start;justify-items:end;text-align:right}
+.marco--pe-dir p.linha,.marco--a-dir p.linha{margin-left:auto}
+.dica{position:absolute;left:50%;bottom:clamp(22px,4svh,40px);translate:-50% 0;display:flex;gap:12px;align-items:center;white-space:nowrap;color:var(--sobre);opacity:0;transition:opacity .8s ease .5s}
+.marco.on .dica{opacity:1}
+.dica i{font-style:normal;display:inline-block;animation:desce 1.8s ease-in-out infinite}
+@keyframes desce{0%,to{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media (max-width:700px){.selo92{display:none}.marco{padding-top:96px;padding-bottom:88px}.marco h1{font-size:44px}.marco:before{background:radial-gradient(ellipse 120% 50% at var(--vx,0%) var(--vy,100%),rgba(18,14,10,.55),rgba(18,14,10,0))}.marco--hero:before{background:linear-gradient(rgba(18,14,10,.6),rgba(18,14,10,.36) 34%,rgba(18,14,10,0) 60%)}.marco--a-dir{align-content:end;--vy:100%}}
+
+.selo92{position:absolute;right:var(--m);top:clamp(96px,14svh,140px);color:var(--sobre);opacity:0;transition:opacity .8s ease;text-shadow:0 1px 14px rgba(18,14,10,.6)}
+.voo.na-sala .selo92{opacity:1}
+.ancora{position:absolute;left:0;width:1px;height:1px;top:calc(var(--ev-inicio,10) * 100svh)}
+/* seções claras */
+.secao{padding:clamp(80px,11vw,150px) var(--m);background:var(--papel)}
+.secao+.secao{border-top:1px solid var(--fio)}
+.dentro{max-width:var(--larga);margin:0 auto}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(36px,5vw,72px)}
+.topo h2{font-size:var(--f-h2)}
+.topo p{max-width:44ch;font-size:var(--f-linha);color:var(--tinta-2)}
+@media (max-width:800px){.topo{flex-direction:column;align-items:flex-start;gap:20px}}
+
+.galeria{display:grid;gap:clamp(10px,1.2vw,18px);grid-template-columns:repeat(12,minmax(0,1fr))}
+.quadro{margin:0;overflow:hidden;background:var(--papel-2)}
+.quadro img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--entra)}
+.quadro:nth-child(1){grid-column:span 8;aspect-ratio:16/10}
+.quadro:nth-child(2){grid-column:span 4}
+.quadro:nth-child(3),.quadro:nth-child(4),.quadro:nth-child(5){grid-column:span 4;aspect-ratio:4/5}
+@media (hover:hover) and (pointer:fine){.quadro:hover img{transform:scale(1.03)}}
+@media (max-width:700px){.galeria{grid-template-columns:minmax(0,1fr)}.quadro:nth-child(n){grid-column:auto;aspect-ratio:4/3}}
+
+.convite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.convite h3{font-size:var(--f-h3);font-weight:400;line-height:1.25}
+.convite__txt>p{margin-top:14px;max-width:40ch;font-size:var(--f-linha);color:var(--tinta-2)}
+.dados{margin-top:30px;border-top:1px solid var(--fio)}
+.dados div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--fio)}
+.dados dt{color:var(--tinta-2)}.dados dd{text-align:right}
+.form{display:grid;gap:24px}
+.form label{display:grid;gap:8px}
+.form .rotulo{color:var(--tinta-2)}
+.form input,.form select,.form textarea{width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid var(--tinta);border-radius:0;background:transparent;font-size:17px;outline:none;transition:border-color .2s ease}
+.form input:focus,.form select:focus,.form textarea:focus{border-bottom-width:2px}
+.form textarea{min-height:76px;resize:vertical}
+.form .erro{display:none;font-size:14px;color:#9a2f1c}
+.form label.invalido input{border-bottom-color:#9a2f1c}
+.form label.invalido .erro{display:block}
+.form .botao{justify-self:start}
+.ok{display:none;border-top:1px solid var(--fio);padding-top:18px;color:var(--tinta-2)}
+.ok.on{display:block}
+.ok a{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.convite{grid-template-columns:minmax(0,1fr)}.form .botao{width:100%;justify-content:center}}
+
+.faixa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--fio)}
+.faixa a{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:104px;padding:20px 24px;border-left:1px solid var(--fio);transition:background-color .35s ease}
+.faixa a:first-child{border-left:0}
+.faixa .rotulo{color:var(--tinta-2)}
+.faixa strong{display:inline-flex;gap:12px;align-items:baseline;font-weight:400;font-size:var(--f-h3)}
+.faixa strong i{font-style:normal;transition:transform .45s var(--entra)}
+@media (hover:hover) and (pointer:fine){.faixa a:hover{background:var(--papel-2)}.faixa a:hover strong i{transform:translateX(4px)}}
+@media (max-width:760px){.faixa{grid-template-columns:minmax(0,1fr)}.faixa a{border-left:0;border-top:1px solid var(--fio)}.faixa a:first-child{border-top:0}}
+
+.rodape{background:var(--tinta);color:var(--sobre);padding:clamp(64px,9vw,120px) var(--m) 32px}
+.rodape__links{display:flex;flex-direction:column;align-items:flex-start}
+.rodape__links a{font-size:clamp(40px,6vw,104px);font-weight:200;line-height:1.12;letter-spacing:-.015em;text-transform:uppercase;transition:opacity .45s ease,transform .6s var(--entra)}
+@media (hover:hover) and (pointer:fine){.rodape__links:hover a{opacity:.32}.rodape__links a:hover{opacity:1;transform:translateX(10px)}}
+.rodape__pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:clamp(48px,7vw,96px);padding-top:22px;border-top:1px solid rgba(248,244,236,.2);font-size:13px;color:rgba(248,244,236,.6)}
+.rodape__pe b{font-weight:300;letter-spacing:.26em;text-transform:uppercase;color:var(--sobre)}
+
+@media (prefers-reduced-motion:reduce){.marco,.marco:before,.marco__bloco>*,.dica,.voo canvas{transition:none!important}.marco__bloco>*{transform:none!important}.dica i{animation:none}.quadro img{transition:none}}
+</style>
+</head>
+<body>
+<div class="carga" aria-hidden="true"><span>Camarote 229</span><i><b></b></i></div>
+
+<header class="nav" id="nav">
+  <a class="nav__marca" href="#topo">Camarote 229</a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#camarote">O camarote</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#convite">Convite</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="botao botao--fio nav__cta" href="#convite">Confirmar <span class="seta" aria-hidden="true">→</span></a>
+</header>
+
+<main>
+  <section class="voo" id="topo" aria-label="O caminho até o Camarote 229 e os eventos">
+    <div id="eventos" class="ancora"></div>
+    <div class="voo__palco">
+      <picture class="voo__poster"><source media="(orientation: portrait)" srcset="g/pm.webp"><img src="g/p.webp" alt="Esplanada da Arena BRB Mané Garrincha ao entardecer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></picture>
+      <canvas aria-hidden="true"></canvas>
+      <div class="voo__veu"></div>
+
+      <p class="selo92 rotulo" aria-hidden="true">Até 92 pessoas sentadas</p>
+      <div class="marco marco--hero" data-de="0">
+        <div class="marco__bloco">
+          <p class="rotulo">Arena BRB Mané Garrincha · Brasília</p>
+          <h1>Camarote<br>229</h1>
+          <p class="linha">Jogos, shows e eventos fechados. Role a página e faça o caminho até a nossa porta.</p>
+          <a class="botao botao--claro" href="#convite">Ver o convite <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+        <p class="dica rotulo">Role para entrar <i aria-hidden="true">↓</i></p>
+      </div>
+      <div class="marco marco--pe-dir" data-de="3.6">
+        <div class="marco__bloco"><p class="rotulo">Chegada</p><h2>A colunata<br>do Mané</h2><p class="linha">O anel de colunas brancas marca a entrada do estádio.</p></div>
+      </div>
+      <div class="marco marco--a-dir" data-de="8">
+        <div class="marco__bloco"><p class="rotulo">Camarotes</p><h2>Siga<br>a placa</h2><p class="linha">Entre pelo portão da sua confirmação e suba a rampa.</p></div>
+      </div>
+      <div class="marco marco--pe-esq" data-de="13.6">
+        <div class="marco__bloco"><p class="rotulo">Corredor</p><h2>Porta<br>229</h2></div>
+      </div>
+      <div class="marco marco--pe-esq" data-de="17.4">
+        <div class="marco__bloco"><p class="rotulo">Você chegou</p><h2>Camarote<br>229</h2><p class="linha">O espaço vazio, pronto para o seu evento. Continue rolando e veja ele sendo montado, para até 92 pessoas sentadas.</p></div>
+      </div>
+      <div class="marco marco--pe-esq" data-de="22.2">
+        <div class="marco__bloco"><p class="rotulo">Jantares com chef</p><h2>Cozinha<br>ao vivo</h2><p class="linha">O chef prepara na frente dos convidados e o sommelier serve à mesa.</p></div>
+      </div>
+      <div class="marco marco--pe-esq" data-de="27">
+        <div class="marco__bloco"><p class="rotulo">Cursos médicos</p><h2>Cirurgia<br>no telão</h2><p class="linha">Turmas acompanham o procedimento ao vivo, com transmissão e anatomia lado a lado.</p></div>
+      </div>
+      <div class="marco marco--pe-dir" data-de="32.5">
+        <div class="marco__bloco"><p class="rotulo">Palestras e convenções</p><h2>Sua empresa<br>em campo</h2><p class="linha">Apresentações, treinamentos e lançamentos com palco, telão e filmagem.</p></div>
+      </div>
+      <div class="marco marco--pe-esq" data-de="37.3">
+        <div class="marco__bloco"><p class="rotulo">Coquetéis</p><h2>Recepção<br>ao entardecer</h2><p class="linha">Bar, petiscos e o estádio inteiro como pano de fundo.</p></div>
+      </div>
+      <div class="marco marco--pe-esq" data-de="41.6">
+        <div class="marco__bloco"><p class="rotulo">Fim de noite</p><h2>Brinde com vista<br>para o campo</h2><a class="botao botao--claro" href="#convite">Confirmar presença <span class="seta" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="camarote">
+    <div class="dentro topo">
+      <h2 class="titulo">Um camarote<br>no Mané</h2>
+      <p>Até 92 pessoas sentadas dentro da maior arena de Brasília. Jantares com chef, palestras, encontros médicos e comerciais, jogos e shows. Você traz a ocasião; o resto fica com a gente.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="convite">
+    <div class="dentro">
+      <div class="topo"><h2 class="titulo" id="evTitulo"></h2></div>
+      <div class="convite">
+        <div class="convite__txt">
+          <h3>Camarote 229</h3>
+          <p id="evTexto"></p>
+          <dl class="dados" id="evDados"></dl>
+        </div>
+        <form class="form" id="rsvp" novalidate>
+          <h3>Confirme sua presença</h3>
+          <label><span class="rotulo">Nome completo</span><input name="nome" autocomplete="name"><span class="erro">Escreva seu nome para a lista de convidados.</span></label>
+          <label><span class="rotulo">WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 9…"><span class="erro">Use o WhatsApp com DDD, por exemplo (61) 98765-4321.</span></label>
+          <label><span class="rotulo">Quantas pessoas</span><select name="qtd"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 ou mais</option></select></label>
+          <label><span class="rotulo">Recado ou restrição alimentar</span><textarea name="obs"></textarea></label>
+          <button class="botao botao--escuro" type="submit">Enviar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></button>
+          <p class="ok" id="ok" aria-live="polite">Mensagem pronta. <a id="okLink" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a> e enviar.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="contato">
+    <div class="dentro">
+      <div class="topo"><h2 class="titulo">Fale com<br>a gente</h2><p>Datas, valores e eventos fechados: o atendimento no WhatsApp responde e passa o seu pedido para a equipe.</p></div>
+      <div class="faixa">
+        <a id="lkWa" href="#" target="_blank" rel="noopener"><span class="rotulo">Atendimento</span><strong>WhatsApp <i>→</i></strong></a>
+        <a id="lkIg" href="#" target="_blank" rel="noopener"><span class="rotulo">Todos os dias</span><strong>Instagram <i>→</i></strong></a>
+        <a href="https://maps.google.com/?q=Arena+BRB+Man%C3%A9+Garrincha" target="_blank" rel="noopener"><span class="rotulo">Asa Norte, Brasília</span><strong>Como chegar <i>→</i></strong></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <nav class="rodape__links" aria-label="Rodapé"><a href="#topo">O caminho</a><a href="#camarote">O camarote</a><a href="#convite">Convite</a></nav>
+  <div class="rodape__pe"><b>Camarote 229</b><span id="foneTxt"></span><span>Imagens ilustrativas geradas por IA</span></div>
+</footer>
+
+<script>
+{
+/* ===== EDITAR AQUI ===== */
+const WHATSAPP = "5561984559161";
+const INSTAGRAM = "https://instagram.com/";
+const EVENTO = {
+  titulo: "Confraternização de fim de ano",
+  texto: "Uma noite no Camarote 229 para fechar o ano com quem fez ele acontecer.",
+  dados: [["Data","Sexta, 12 de dezembro"],["Horário","19h"],["Entrada","Portão informado na confirmação"],["Traje","Esporte fino"]]
+};
+/* ======================= */
+let TELAS = 19, SEG = 46;
+const SALAS = 19;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa = (t) => "https://wa.me/" + WHATSAPP + (t ? "?text=" + encodeURIComponent(t) : "");
+
+$("#evTitulo").textContent = EVENTO.titulo;
+$("#evTexto").textContent = EVENTO.texto;
+$("#evDados").innerHTML = EVENTO.dados.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+$("#lkWa").href = wa("Olá! Quero saber sobre o Camarote 229.");
+$("#lkIg").href = INSTAGRAM;
+$("#foneTxt").textContent = "WhatsApp " + WHATSAPP.replace(/^55(\d\d)(\d{5})(\d{4})$/, "($1) $2-$3");
+
+/* formulário */
+const form = $("#rsvp");
+const campo = (n) => form.elements[n];
+const marca = (n, ruim) => campo(n).closest("label").classList.toggle("invalido", ruim);
+["nome", "tel"].forEach((n) => campo(n).addEventListener("input", () => marca(n, false)));
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nome = campo("nome").value.trim(), tel = campo("tel").value.trim(), obs = campo("obs").value.trim();
+  const rN = !nome, rT = tel.replace(/\D/g, "").length < 10;
+  marca("nome", rN); marca("tel", rT);
+  if (rN || rT) { (rN ? campo("nome") : campo("tel")).focus(); return; }
+  const msg = `Confirmação de presença: ${EVENTO.titulo}\nNome: ${nome}\nWhatsApp: ${tel}\nPessoas: ${campo("qtd").value}` + (obs ? `\nRecado: ${obs}` : "");
+  const link = $("#okLink"); link.href = wa(msg); $("#ok").classList.add("on");
+  try { link.click(); } catch (_) {}
+});
+
+/* filme por rolagem */
+const html = document.documentElement;
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const voo = $(".voo"), tela = voo.querySelector("canvas"), ctx = tela.getContext("2d", { alpha: false });
+const marcos = [...voo.querySelectorAll(".marco")].map((el) => ({ el, de: +el.dataset.de }));
+voo.style.setProperty("--telas", TELAS + 1);
+voo.style.setProperty("--ev-inicio", (SALAS / SEG) * TELAS);
+const retrato = matchMedia("(orientation: portrait)").matches;
+const base = retrato ? "g/m" : "g/d";
+const JANELA = retrato ? 22 : 32;
+let total = 0, atual = 0, desenhado = -1, ativo = -1, vivo = false, POR = 1, FW = 0, FH = 0;
+const mede = () => { const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(tela.clientWidth * r), h = Math.round(tela.clientHeight * r); if (w !== tela.width || h !== tela.height) { tela.width = w; tela.height = h; desenhado = -1; } };
+const ro = new ResizeObserver(mede); ro.observe(tela); mede();
+/* arquivos comprimidos ficam em memória; só os quadros perto da rolagem viram bitmap */
+const blobs = new Map(), pedidos = new Map(), mapas = new Map(), fazendo = new Set();
+const pinta = (bm) => { const fw = bm.width, fh = bm.height, s = Math.max(tela.width / fw, tela.height / fh), w = fw * s, h = fh * s; ctx.drawImage(bm, (tela.width - w) / 2, (tela.height - h) / 2, w, h); };
+const busca = (a) => {
+  if (pedidos.has(a)) return pedidos.get(a);
+  const pr = fetch(`${base}/${String(a + 1).padStart(4, "0")}.webp`).then((r) => r.blob()).then((bl) => { blobs.set(a, bl); return bl; }).catch(() => null);
+  pedidos.set(a, pr); return pr;
+};
+const faz = (n) => {
+  if (mapas.has(n) || fazendo.has(n)) return;
+  const a = Math.floor(n / POR), bl = blobs.get(a); if (!bl) return;
+  fazendo.add(n);
+  const cria = (w, h) => createImageBitmap(bl, (n % POR) * w, 0, w, h);
+  const medida = FW ? Promise.resolve() : createImageBitmap(bl).then((bm) => { FW = bm.width / POR; FH = bm.height; bm.close && bm.close(); });
+  medida.then(() => cria(FW, FH)).then((bm) => { mapas.set(n, bm); if (Math.abs(n - atual) < Math.abs(desenhado - atual) + 0.5) desenhado = -1; }, () => {}).finally(() => fazendo.delete(n));
+};
+const cuida = (c) => {
+  for (const [n, bm] of mapas) if (Math.abs(n - c) > JANELA + 4) { bm.close && bm.close(); mapas.delete(n); }
+  let vagas = 3 - fazendo.size;
+  for (let d = 0; d <= JANELA && vagas > 0; d++) for (const n of d ? [c + d, c - d] : [c]) { if (n < 0 || n >= total || mapas.has(n) || fazendo.has(n)) continue; if (blobs.get(Math.floor(n / POR))) { faz(n); vagas--; } }
+};
+const perto = (i) => { for (let d = 0; d < 60; d++) { if (mapas.has(i - d)) return i - d; if (mapas.has(i + d)) return i + d; } return -1; };
+const mostra = (f) => {
+  if (!total) return;
+  const i = Math.floor(f), t = f - i, a = mapas.has(i) ? i : perto(i);
+  if (a < 0) return;
+  const mix = a === i && mapas.has(i + 1) && t > 0.02, chave = mix ? i + Math.round(t * 16) / 16 : a;
+  if (chave === desenhado) return;
+  ctx.imageSmoothingQuality = "high"; pinta(mapas.get(a));
+  if (mix) { ctx.globalAlpha = t; pinta(mapas.get(i + 1)); ctx.globalAlpha = 1; }
+  desenhado = chave;
+};
+const barra = $(".carga b");
+html.classList.add("carregando");
+let pronta = false;
+const libera = () => { if (pronta) return; pronta = true; barra.style.transform = "scaleX(1)"; setTimeout(() => { html.classList.remove("carregando"); html.classList.add("pronta"); }, 300); };
+setTimeout(libera, 7000);
+fetch(`${base}/manifest.json`).then((r) => r.json()).then(async (m) => {
+  total = m.count; POR = m.per || 1; if (m.seg) { SEG = m.seg; } if (m.w) { FW = m.w; FH = m.h; }
+  const nArq = Math.ceil(total / POR);
+  await busca(0); faz(0);
+  const espera = () => new Promise((ok) => { const v = () => mapas.has(0) ? ok() : setTimeout(v, 30); v(); });
+  await espera(); mostra(0);
+  requestAnimationFrame(() => { voo.classList.add("vivo"); vivo = true; });
+  /* 1) os primeiros segundos inteiros, para começar liso; 2) um quadro a cada 8 do filme todo; 3) o resto, sempre do ponto da rolagem para fora */
+  const inicio = Math.min(nArq, 30); let feitos = 0;
+  const conta = () => { feitos++; if (!pronta) barra.style.transform = `scaleX(${Math.min(1, feitos / inicio).toFixed(3)})`; if (feitos >= inicio) libera(); };
+  const trab = async (lista) => { await Promise.all(Array.from({ length: 4 }, async () => { for (let a; (a = lista.shift()) !== undefined;) { await busca(a); conta(); } })); };
+  await trab(Array.from({ length: inicio }, (_, k) => k));
+  const grossa = []; for (let a = inicio; a < nArq; a += 8) grossa.push(a);
+  await trab(grossa);
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (;;) {
+      const c = Math.floor(atual / POR); let alvo = -1;
+      for (let d = 0; d < nArq; d++) { if (c + d < nArq && !pedidos.has(c + d)) { alvo = c + d; break; } if (c - d >= 0 && !pedidos.has(c - d)) { alvo = c - d; break; } }
+      if (alvo < 0) break; await busca(alvo);
+    }
+  }));
+}).catch(libera);
+
+const nav = $("#nav"), claro = $("#camarote");
+let ini = 0, vh = innerHeight;
+const sonda = document.createElement("div");
+sonda.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none";
+voo.append(sonda);
+const medeVoo = () => { ini = voo.getBoundingClientRect().top + scrollY; vh = sonda.offsetHeight || innerHeight; };
+medeVoo(); addEventListener("resize", medeVoo, { passive: true }); addEventListener("load", medeVoo);
+
+let antes = performance.now();
+const quadro = (agora) => {
+  requestAnimationFrame(quadro);
+  const dt = Math.min(0.05, (agora - antes) / 1000); antes = agora;
+  const prog = Math.max(0, Math.min(1, (scrollY - ini) / vh / TELAS));
+  const alvo = Math.round(prog * Math.max(0, total - 1));
+  atual = reduz ? alvo : atual + (alvo - atual) * (1 - Math.exp(-9 * dt));
+  if (Math.abs(alvo - atual) < 0.01) atual = alvo;
+  if (vivo) { cuida(Math.round(atual)); mostra(atual); }
+
+  const seg = total > 1 ? (atual / (total - 1)) * SEG : 0;
+  voo.classList.toggle("na-sala", seg > SALAS);
+  let k = 0; while (k + 1 < marcos.length && seg >= marcos[k + 1].de) k++;
+  if (k !== ativo) { marcos.forEach((m, j) => { m.el.classList.toggle("on", j === k); m.el.classList.toggle("antes", j > k); m.el.inert = j !== k; }); ativo = k; }
+  nav.classList.toggle("clara", claro.getBoundingClientRect().top <= nav.offsetHeight / 2);
+};
+requestAnimationFrame(quadro);
+
+}
+</script>
+</body>
+</html>
