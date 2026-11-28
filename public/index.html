@@ -126,9 +126,33 @@ html.pronta .carga{opacity:0;visibility:hidden;pointer-events:none}
 .form input:focus,.form select:focus,.form textarea:focus{border-bottom-width:2px}
 .form textarea{min-height:76px;resize:vertical}
 .form .erro{display:none;font-size:14px;color:#9a2f1c}
-.form label.invalido input{border-bottom-color:#9a2f1c}
+.form label.invalido input,.form label.invalido textarea{border-bottom-color:#9a2f1c}
 .form label.invalido .erro{display:block}
 .form .botao{justify-self:start}
+.passo__topo{display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.passo__topo .rotulo{font-variant-numeric:tabular-nums}
+.passo__volta,.pular{background:none;border:0;padding:8px 0;cursor:pointer;color:var(--tinta-2);transition:color .2s ease}
+.passo__volta{letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;font-weight:450}
+.passo__volta[hidden]{display:none}
+.pular{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.passo__barra{height:1px;background:var(--fio);margin-top:-12px}
+.passo__barra b{display:block;height:1px;background:var(--tinta);transform:scaleX(0);transform-origin:0;transition:transform .7s var(--entra)}
+.passo__corpo{display:grid;gap:26px;align-content:start;min-height:330px;transition:opacity .22s ease,transform .22s ease}
+.passo__corpo.troca{opacity:0;transform:translateY(10px)}
+.convite .passo h3{font-size:clamp(24px,1.6vw + 14px,34px);font-weight:300;line-height:1.16;text-wrap:balance}
+.passo h3:focus{outline:none}
+.opcoes{display:grid;gap:10px}
+.opcao{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:56px;padding:12px 18px;border:1px solid var(--fio);background:none;cursor:pointer;text-align:left;font-size:17px;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.opcao i{font-style:normal;color:var(--tinta-2);transition:transform .45s var(--entra),color .2s ease}
+.opcao:active{transform:scale(.99)}
+.opcao[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--sobre)}
+.opcao[aria-pressed="true"] i{color:var(--sobre)}
+.opcao:focus-visible,.passo__volta:focus-visible,.pular:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.passo__acoes{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.passo .dados{margin-top:0}
+@media (hover:hover) and (pointer:fine){.opcao:hover{border-color:var(--tinta)}.opcao:hover i{transform:translateX(4px)}.passo__volta:hover,.pular:hover{color:var(--tinta)}}
+@media (max-width:860px){.passo__corpo{min-height:0}.passo__acoes .botao{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.passo__corpo,.passo__barra b,.opcao i{transition:none}}
 .ok{display:none;border-top:1px solid var(--fio);padding-top:18px;color:var(--tinta-2)}
 .ok.on{display:block}
 .ok a{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
@@ -231,14 +255,11 @@ html.pronta .carga{opacity:0;visibility:hidden;pointer-events:none}
           <p id="evTexto"></p>
           <dl class="dados" id="evDados"></dl>
         </div>
-        <form class="form" id="rsvp" novalidate>
-          <h3>Confirme sua presença</h3>
-          <label><span class="rotulo">Nome completo</span><input name="nome" autocomplete="name"><span class="erro">Escreva seu nome para a lista de convidados.</span></label>
-          <label><span class="rotulo">WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 9…"><span class="erro">Use o WhatsApp com DDD, por exemplo (61) 98765-4321.</span></label>
-          <label><span class="rotulo">Quantas pessoas</span><select name="qtd"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 ou mais</option></select></label>
-          <label><span class="rotulo">Recado ou restrição alimentar</span><textarea name="obs"></textarea></label>
-          <button class="botao botao--escuro" type="submit">Enviar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></button>
-          <p class="ok" id="ok" aria-live="polite">Mensagem pronta. <a id="okLink" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a> e enviar.</p>
+        <form class="form passo" id="rsvp" novalidate>
+          <div class="passo__topo"><span class="rotulo" id="pNum"></span><button type="button" class="passo__volta" id="pVolta" hidden>← Voltar</button></div>
+          <div class="passo__barra"><b id="pBarra"></b></div>
+          <div class="passo__corpo" id="pCorpo"></div>
+          <noscript><p>Fale com a gente pelo WhatsApp para confirmar presença ou planejar seu evento.</p></noscript>
         </form>
       </div>
     </div>
@@ -285,21 +306,73 @@ $("#lkWa").href = wa("Olá! Quero saber sobre o Camarote 229.");
 $("#lkIg").href = INSTAGRAM;
 $("#foneTxt").textContent = "WhatsApp " + WHATSAPP.replace(/^55(\d\d)(\d{5})(\d{4})$/, "($1) $2-$3");
 
-/* formulário */
-const form = $("#rsvp");
-const campo = (n) => form.elements[n];
-const marca = (n, ruim) => campo(n).closest("label").classList.toggle("invalido", ruim);
-["nome", "tel"].forEach((n) => campo(n).addEventListener("input", () => marca(n, false)));
+/* formulário em etapas */
+const ROTAS = { presenca: ["nome", "tel", "qtd", "obs"], empresa: ["formato", "porte", "data", "nome", "empresa", "tel"] };
+const PERG = {
+  tipo: { t: "Como podemos receber você?", op: [["presenca", "Confirmar presença no evento"], ["empresa", "Planejar um evento da minha empresa"]] },
+  formato: { r: "Formato", t: "Qual é o formato do encontro?", op: ["Reunião de diretoria", "Convenção ou palestra", "Curso ou treinamento", "Relacionamento com clientes", "Jantar corporativo", "Outro formato"] },
+  porte: { r: "Convidados", t: "Para quantos convidados?", op: ["Até 20", "De 21 a 50", "De 51 a 92"] },
+  data: { r: "Data", t: "Já existe uma data prevista?", ph: "Ex.: 18 de março", pular: "Ainda não definida" },
+  nome: { r: "Nome", t: "Qual é o seu nome?", auto: "name", erro: "Escreva seu nome." },
+  empresa: { r: "Empresa", t: "Qual é a empresa?", auto: "organization", erro: "Escreva o nome da empresa." },
+  tel: { r: "WhatsApp", t: "Em qual WhatsApp retornamos?", tipo: "tel", auto: "tel", ph: "(61) 9…", erro: "Use o WhatsApp com DDD, por exemplo (61) 98765-4321.", vale: (v) => v.replace(/\D/g, "").length >= 10 },
+  qtd: { r: "Pessoas", t: "Quantas pessoas vêm com você?", op: ["Só eu", "2", "3", "4", "5 ou mais"] },
+  obs: { r: "Recado", t: "Algum recado ou restrição alimentar?", area: true, pular: "Nenhum recado" }
+};
+const form = $("#rsvp"), corpo = $("#pCorpo"), resp = {};
+let passo = 0;
+const trilha = () => ["tipo", ...(ROTAS[resp.tipo] || []), "fim"];
+const rotulo = (k) => { const o = (PERG[k].op || []).find((x) => Array.isArray(x) && x[0] === resp[k]); return o ? o[1] : resp[k]; };
+const texto = () => {
+  const cab = resp.tipo === "empresa" ? "Pedido de evento corporativo no Camarote 229" : "Confirmação de presença: " + EVENTO.titulo;
+  return [cab, ...ROTAS[resp.tipo].filter((k) => resp[k]).map((k) => PERG[k].r + ": " + resp[k])].join("\n");
+};
+function desenha(foco) {
+  const t = trilha(), k = t[passo], q = PERG[k], total = resp.tipo ? t.length - 1 : 6;
+  $("#pNum").textContent = k === "fim" ? "Tudo certo" : String(passo + 1).padStart(2, "0") + (resp.tipo ? " / " + String(total).padStart(2, "0") : "");
+  $("#pBarra").style.transform = "scaleX(" + (k === "fim" ? 1 : passo / total) + ")";
+  $("#pVolta").hidden = passo === 0;
+  if (k === "fim") {
+    corpo.innerHTML = `<h3 tabindex="-1">${resp.tipo === "empresa" ? "Recebemos o essencial. A equipe retorna com datas e valores." : "Seu lugar está quase garantido."}</h3>
+      <dl class="dados">${ROTAS[resp.tipo].filter((x) => resp[x]).map((x) => `<div><dt>${PERG[x].r}</dt><dd>${esc(resp[x])}</dd></div>`).join("")}</dl>
+      <div class="passo__acoes"><a class="botao botao--escuro" href="${esc(wa(texto()))}" target="_blank" rel="noopener">Enviar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></a><button type="button" class="pular" data-recomeca>Recomeçar</button></div>`;
+  } else if (q.op) {
+    corpo.innerHTML = `<h3 id="pq" tabindex="-1">${q.t}</h3><div class="opcoes" role="group" aria-labelledby="pq">${q.op.map((o) => { const [v, r] = Array.isArray(o) ? o : [o, o]; return `<button type="button" class="opcao" data-v="${esc(v)}" aria-pressed="${resp[k] === v}"><span>${esc(r)}</span><i aria-hidden="true">→</i></button>`; }).join("")}</div>`;
+  } else {
+    const v = esc(resp[k] || ""), at = `id="pc" name="${k}" aria-labelledby="pq" ${q.auto ? `autocomplete="${q.auto}"` : ""} ${q.ph ? `placeholder="${q.ph}"` : ""}`;
+    corpo.innerHTML = `<label><h3 id="pq">${q.t}</h3>${q.area ? `<textarea ${at}>${v}</textarea>` : `<input ${at} type="${q.tipo || "text"}" ${q.tipo === "tel" ? 'inputmode="tel"' : ""} value="${v}">`}<span class="erro">${q.erro || ""}</span></label>
+      <div class="passo__acoes"><button class="botao botao--escuro" type="submit">Continuar <span class="seta" aria-hidden="true">→</span></button>${q.pular ? `<button type="button" class="pular" data-pula>${q.pular}</button>` : ""}</div>`;
+  }
+  if (foco) { const alvo = corpo.querySelector("#pc") || corpo.querySelector("h3"); try { alvo.focus({ preventScroll: true }); } catch (_) {} }
+}
+function vai(n) {
+  passo = Math.max(0, Math.min(trilha().length - 1, n));
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return desenha(true);
+  corpo.classList.add("troca");
+  setTimeout(() => { desenha(true); requestAnimationFrame(() => corpo.classList.remove("troca")); }, 220);
+}
+corpo.addEventListener("click", (e) => {
+  const k = trilha()[passo], op = e.target.closest(".opcao");
+  if (op) {
+    if (k === "tipo" && resp.tipo !== op.dataset.v) Object.keys(resp).forEach((x) => delete resp[x]);
+    resp[k] = k === "tipo" ? op.dataset.v : op.dataset.v;
+    corpo.querySelectorAll(".opcao").forEach((b) => b.setAttribute("aria-pressed", b === op));
+    setTimeout(() => vai(passo + 1), 160);
+  } else if (e.target.closest("[data-pula]")) { resp[k] = k === "data" ? PERG[k].pular : ""; vai(passo + 1); }
+  else if (e.target.closest("[data-recomeca]")) { Object.keys(resp).forEach((x) => delete resp[x]); vai(0); }
+});
+corpo.addEventListener("input", () => { const l = corpo.querySelector("label"); if (l) l.classList.remove("invalido"); });
+corpo.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "TEXTAREA" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+$("#pVolta").addEventListener("click", () => vai(passo - 1));
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const nome = campo("nome").value.trim(), tel = campo("tel").value.trim(), obs = campo("obs").value.trim();
-  const rN = !nome, rT = tel.replace(/\D/g, "").length < 10;
-  marca("nome", rN); marca("tel", rT);
-  if (rN || rT) { (rN ? campo("nome") : campo("tel")).focus(); return; }
-  const msg = `Confirmação de presença: ${EVENTO.titulo}\nNome: ${nome}\nWhatsApp: ${tel}\nPessoas: ${campo("qtd").value}` + (obs ? `\nRecado: ${obs}` : "");
-  const link = $("#okLink"); link.href = wa(msg); $("#ok").classList.add("on");
-  try { link.click(); } catch (_) {}
+  const k = trilha()[passo], q = PERG[k], c = corpo.querySelector("#pc");
+  if (!c) return;
+  const v = c.value.trim(), ok = q.vale ? q.vale(v) : (!!v || !!q.pular);
+  if (!ok) { c.closest("label").classList.add("invalido"); c.focus(); return; }
+  resp[k] = v; vai(passo + 1);
 });
+desenha(false);
 
 /* filme por rolagem */
 const html = document.documentElement;
